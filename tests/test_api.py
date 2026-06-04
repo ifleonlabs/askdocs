@@ -50,3 +50,10 @@ def test_ingest_requires_text(client):
 
 def test_index_is_served(client):
     assert client.get("/").status_code == 200
+
+
+def test_health_and_security_headers(client):
+    r = client.get("/api/health")
+    assert r.status_code == 200 and r.json() == {"status": "ok"}
+    assert r.headers["X-Frame-Options"] == "DENY"
+    assert "default-src 'self'" in r.headers["Content-Security-Policy"]

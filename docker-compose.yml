@@ -1,0 +1,29 @@
+# Run askdocs containerized.
+#
+#   docker compose up --build      # → http://localhost:8000
+#
+# Set ANTHROPIC_API_KEY for real Claude answers; without it, askdocs uses
+# llmkit's offline mock provider.
+
+services:
+  web:
+    build: .
+    image: askdocs:local
+    ports:
+      - "8000:8000"
+    environment:
+      ASKDOCS_DB: /app/data/askdocs.db
+      ASKDOCS_MODEL: ${ASKDOCS_MODEL:-opus}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - askdocs-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  askdocs-data:
