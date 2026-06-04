@@ -80,5 +80,14 @@ def reset() -> None:
     console.print("[green]Knowledge base cleared.[/green]")
 
 
+@app.command()
+def serve(host: str = typer.Option("127.0.0.1", "--host"),
+          port: int = typer.Option(8000, "--port", "-p")) -> None:
+    """Run the web server (API + dashboard)."""
+    import uvicorn
+
+    uvicorn.run("askdocs.app:app", host=host, port=port)
+
+
 if __name__ == "__main__":
     app()

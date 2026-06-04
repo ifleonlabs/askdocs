@@ -28,16 +28,31 @@ cd askdocs
 uv sync
 ```
 
-## Use it
+## Web app — one command
+
+askdocs has a **React frontend** (Vite + TypeScript) over a FastAPI API. Run both together:
+
+```bash
+uv sync
+python dev.py                 # API on :8000 + Vite dev server on :5173
+# open http://127.0.0.1:5173  (first run installs the frontend deps)
+```
+
+Paste or upload documents, then ask — answers come back with **cited source chips**. `dev.py` proxies `/api` to the backend (no CORS); Ctrl+C stops both.
+
+For production: `cd frontend && npm install && npm run build`, then `uv run askdocs serve` (FastAPI serves the built app at http://127.0.0.1:8000). Without a build, `serve` shows a hint page; the CLI works regardless.
+
+## CLI
 
 ```bash
 uv run askdocs ingest notes.md handbook.md     # add documents
 uv run askdocs list                            # show what's ingested
 uv run askdocs ask "what does the handbook say about refunds?"
 uv run askdocs reset                           # clear the knowledge base
+uv run askdocs serve                           # just the web server
 ```
 
-Without `ANTHROPIC_API_KEY` set, askdocs answers via llmkit's offline mock provider (so you can try the full flow with no key). Set the key to get real Claude answers; choose a model with `ASKDOCS_MODEL=sonnet`.
+Without `ANTHROPIC_API_KEY` set, askdocs answers via llmkit's offline mock provider (so you can try the full flow with no key — the UI shows "offline · mock answers"). Set the key for real Claude answers; choose a model with `ASKDOCS_MODEL=sonnet`.
 
 ## As a library
 
