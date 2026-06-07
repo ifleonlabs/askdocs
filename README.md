@@ -9,16 +9,16 @@ This is **project #14** in a progressive Python series, and a **skeleton top app
 llmkit = { git = "https://github.com/ifleonlabs/llmkit" }
 ```
 
-## Skeleton status
+## What's wired
 
-| Piece | Now | Later |
-|---|---|---|
-| Ingest + chunking | ✅ done | — |
-| Retrieval | ✅ keyword overlap (works, simple) | ⏳ vector embeddings — a future `ragstore` engine part will slot into `DocumentStore.search` |
-| Answering | ✅ llmkit (Claude or offline mock) | — |
-| Interface | ✅ CLI | ⏳ web UI (design pass) |
+| Piece | Backed by |
+|---|---|
+| Ingest + chunking | [ragstore](https://github.com/ifleonlabs/ragstore) |
+| Retrieval | **[ragstore](https://github.com/ifleonlabs/ragstore) — BM25** (lexical ranking + stemming; `vector`/`hybrid` available too) |
+| Answering | [llmkit](https://github.com/ifleonlabs/llmkit) (Claude, or offline mock) |
+| Interface | CLI + React web app |
 
-The retrieval seam is deliberate: when we build the vector store, it replaces one method behind the same interface — the assistant doesn't change.
+The retrieval *seam* paid off exactly as planned: it started as placeholder keyword-overlap matching, and when `ragstore` was built it slotted in behind `DocumentStore.search` with **no change to the assistant**. Concretely, a query for "refund" now finds a doc that says "Refunds" (stemming) — which the old keyword match missed.
 
 ## Install
 
